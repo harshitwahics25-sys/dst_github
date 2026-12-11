@@ -1,0 +1,56 @@
+#include<stdio.h>
+#define max 20
+int adj[max][max];
+int vis[max];
+int queue[max];
+int front=-1,rear=-1;
+void enqueue(int vertex){
+if(rear=max-1){
+    return;
+}
+if(front==-1){
+    front=0;
+}
+queue[++rear]=vertex;
+}
+int dequeue(){
+if(front==-1||front>rear){
+    return -1;
+}
+return queue[front++];
+}
+void bfs(int start,int n){
+int curr;
+vis[start]=1;
+enqueue(start);
+printf("DFS Transversal:");
+while(front<=rear &&front!=-1){
+    curr=dequeue();
+    printf("%d",curr);
+
+    for(int i=0;i<n;i++){
+        if(adj[curr][i]==1 && vis[i]==0){
+            vis[i]=1;
+            enqueue(i);
+        }
+    }
+}
+printf("\n");
+}
+int main(){
+int n,start;
+printf("enter the no. of vertices:");
+scanf("%d",&n);
+printf("enter the adjacent matrix:\n");
+for(int i=0;i<n;i++){
+    vis[i]=0;
+    for(int j=0;j<n;j++){
+        scanf("%d",adj[i][j]);
+    }
+}
+printf("enter the starting vertex(0to%d)",n-1);
+scanf("\n",&start);
+bfs(start,n);
+return 0;
+
+}
